@@ -51,6 +51,16 @@ class BasePage:
         except Exception:
             return False
 
+    def wait_visible(self, locator: tuple):
+        """Espera a que el locator sea visible y lo devuelve."""
+        # Bloquea hasta visibilidad o timeout
+        return self.wait.until(EC.visibility_of_element_located(locator))
+
+    def wait_clickable(self, locator: tuple):
+        """Espera a que el locator sea clickeable y lo devuelve."""
+        # Bloquea hasta que el elemento acepte clic
+        return self.wait.until(EC.element_to_be_clickable(locator))
+
     def select_by_value(self, locator: tuple, value: str):
         """Selecciona una opción de un <select> por value."""
         # Espera el combo y elige el valor indicado
